@@ -1,0 +1,288 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style-type: none;
+  text-decoration: none;
+  color: inherit;
+}
+
+body {
+  height: 100vh;
+  width: 100vw;
+  display: grid;
+  grid-template: 120px repeat(3, 1fr) / 250px repeat(4, 1fr);
+  font-family: Helvetica;
+}
+
+aside {
+  display: grid;
+  background-color: #1992d4;
+  grid-area: 1 / 1 / -1 / 2;
+  color: white;
+  justify-content: start;
+  padding-left: 1.2rem;
+  padding-bottom: 25rem;
+  grid-template-rows: auto repeat(2, 1fr);
+  gap: 2rem;
+
+  h1 {
+    font-size: 1.5rem;
+    padding: 1rem 0 1rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    img {
+      width: 3rem;
+    }
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    li {
+      width: 100%;
+      display: flex;
+
+      a {
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        img {
+          width: 2rem;
+        }
+      }
+    }
+  }
+}
+
+header {
+  grid-area: 1 / 2 / 2 / -1;
+  display: flex;
+  flex-direction: column;
+
+  box-shadow: 0 10px 2px rgb(130, 130, 130);
+  height: 100%;
+
+  .header-first-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    gap: 2rem;
+
+    input {
+      width: 800px;
+      background-color: rgb(191, 200, 207);
+      border: none;
+      border-radius: 15px;
+      font-size: 1.2rem;
+      padding: 0.3rem 1rem;
+    }
+
+    input:focus {
+      border: none;
+      outline: none;
+    }
+
+    img {
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+
+    #avatar {
+      transform: scale(1.6);
+    }
+  }
+
+  .header-second-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 100%;
+
+    div {
+      display: flex;
+      justify-content: center;
+      gap: 0 1rem;
+      img {
+        width: 3rem;
+      }
+
+      div {
+        display: flex;
+        flex-direction: column;
+        p {
+          font-weight: bold;
+        }
+
+        p:last-of-type {
+          font-size: 1.6rem;
+        }
+      }
+    }
+
+    button {
+      background-color: #1992d4;
+      color: white;
+      padding: 0.6rem 2rem;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 1rem;
+      border: none;
+    }
+  }
+}
+
+main {
+  background-color: #e2e8f0;
+  grid-area: 2 / 2 / -1 / -1;
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(5, 1fr);
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.projects-container {
+  grid-area: 1/1/-1/5;
+  display: grid;
+  grid-template: auto 1fr / 1fr;
+
+  h2 {
+    padding-left: 1.2rem;
+  }
+}
+
+.projects {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(2, 1fr);
+  padding: 1rem;
+  margin-bottom: 3rem;
+  gap: 2rem;
+}
+
+.project {
+  border-radius: 10px;
+  background-color: white;
+  box-shadow: 2px 2px 5px rgb(130, 130, 130);
+  padding: 1.5rem 3rem;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  p {
+    color: gray;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: end;
+    gap: 1rem;
+  }
+
+  button {
+    border: none;
+    background-color: transparent;
+    transition: transform 0.3s ease-in-out;
+
+    img {
+      width: 2rem;
+    }
+  }
+
+  button:hover {
+    transform: translateY(-5px);
+  }
+}
+
+.project::before {
+  content: "";
+  width: 10px;
+  height: 100%;
+  background-color: orange;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.announcements {
+  grid-area: 1/5/3/6;
+
+  .announces {
+    margin-top: 0.2rem;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 2px 2px 5px rgb(130, 130, 130);
+
+    .announce {
+      border-top: 1px solid rgb(177, 177, 177);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      text-wrap: pretty;
+
+      h4 {
+        font-weight: bold;
+      }
+
+      p {
+        color: gray;
+      }
+
+      &:first-child {
+        border-top: none;
+      }
+    }
+  }
+}
+
+.trending {
+  margin-top: 1rem;
+  grid-area: 3/5/-1/6;
+  position: relative;
+
+  h2 {
+    position: absolute;
+    top: -2rem;
+  }
+
+  .trends {
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 2px 2px 5px rgb(130, 130, 130);
+    padding: 1rem;
+
+    .trend {
+      display: flex;
+      padding: 0.5rem;
+      gap: 1rem;
+
+      div {
+        display: flex;
+        gap: 0.2rem;
+        flex-direction: column;
+        justify-content: center;
+
+        p:first-of-type {
+          font-weight: bold;
+        }
+
+        p:last-of-type {
+          color: gray;
+        }
+      }
+
+      img {
+        width: 4rem;
+      }
+    }
+  }
+}
